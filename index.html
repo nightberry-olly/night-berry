@@ -10,7 +10,8 @@
 <meta property="og:description" content="你下线，它在长。Log off. Let it grow.">
 <title>夜莓园 · OLLY Sleep</title>
 <link rel="preload" href="poster.webp?v=ee9c16a5" as="image">
-
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
 <style>/* 夜莓园 v4 · 苹果式设计语言（参数见 调研笔记_v4.md 第二部分） */
 @font-face { font-family: "Figtree"; src: url(fonts/Figtree-latin.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2019; }
 @font-face { font-family: "Inter"; src: url(fonts/Inter-latin.woff2) format("woff2"); font-weight: 300 700; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2019; }
@@ -373,7 +374,7 @@ try { var s0 = JSON.parse(localStorage.getItem('yemeiyuan.v5') || '{}'); if (s0.
 // 启动器：首屏 HTML/CSS/海报帧先出来；three.js 程序和瓶子模型并行下载，进度画在海报下面那根细线上。
 // 大文件同时向 GitHub Pages 和两个 jsDelivr 节点发请求，谁先响应用谁，其余立刻中止（国内访问 github.io 不稳定时自动走更快的那条）。
 window.__boot = (function () {
-  var SIZES = {"app":768096,"glb":319928}, CDN = [], got = { app: 0, glb: 0 }, total = SIZES.app + SIZES.glb, best = '';
+  var SIZES = {"app":768096,"glb":319928}, CDN = ["https://fastly.jsdelivr.net/gh/nightberry-olly/night-berry@14edd4d1f1bb/","https://gcore.jsdelivr.net/gh/nightberry-olly/night-berry@14edd4d1f1bb/"], got = { app: 0, glb: 0 }, total = SIZES.app + SIZES.glb, best = '';
   function upd() { document.documentElement.style.setProperty('--load', Math.min(1, (got.app + got.glb) / total).toFixed(3)); }
   function read(r, k) {
     if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { got[k] = SIZES[k]; upd(); return b; });
