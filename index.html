@@ -10,8 +10,7 @@
 <meta property="og:description" content="你下线，它在长。Log off. Let it grow.">
 <title>夜莓园 · OLLY Sleep</title>
 <link rel="preload" href="poster.webp?v=ee9c16a5" as="image">
-<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+
 <style>/* 夜莓园 v4 · 苹果式设计语言（参数见 调研笔记_v4.md 第二部分） */
 @font-face { font-family: "Figtree"; src: url(fonts/Figtree-latin.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2019; }
 @font-face { font-family: "Inter"; src: url(fonts/Inter-latin.woff2) format("woff2"); font-weight: 300 700; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2019; }
@@ -220,7 +219,7 @@ background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.35) 0 8%, trans
 #night .sub { font: 400 15px/1.4 var(--text); color: #86868b; margin-top: 12px; }
 #night .moon { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 40px; box-shadow: inset -14px -6px 0 0 #e9e4d6; transform: rotate(-20deg); filter: drop-shadow(0 0 24px rgba(233,228,214,.25)); }
 #night .ff { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
-/* 面板（罐子 / 联赛 / 兑换）*/
+/* 面板（罐子 / 产品 / 兑换）*/
 .panel { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: calc(72px + env(safe-area-inset-top, 0px)) 6.25vw calc(110px + env(safe-area-inset-bottom, 0px)); }
 .panel.see-through { pointer-events: none; }
 .panel.see-through > * { pointer-events: auto; }
@@ -233,13 +232,6 @@ background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.35) 0 8%, trans
 .list .grow { flex: 1; min-width: 0; }
 .list .btn { height: 32px; padding: 0 16px; font-size: 14px; }
 .list .btn[disabled] { background: var(--line); color: var(--fg3); pointer-events: none; }
-.thumb { width: 52px; height: 64px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 6%, transparent); flex: none; overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: contain; }
-.dots7 { display: flex; gap: 4px; margin-top: 6px; }
-.dots7 i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.dots7 i.on { background: var(--accent); }
-.score { font: 700 22px/1 var(--display); font-variant-numeric: tabular-nums; }
-.score small { font-size: 12px; color: var(--fg2); font-weight: 500; }
 .stat { display: flex; align-items: baseline; gap: 10px; margin-top: 28px; }
 .stat .big-num { font-size: clamp(72px, 22vw, 120px); }
 .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 10px; }
@@ -309,7 +301,7 @@ body.editing .tabbar, body.editing .tray-wrap { opacity: 0; pointer-events: none
 /* 底部标签栏 */
 .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); display: flex;
 background: var(--glass); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border-top: 1px solid var(--line); z-index: 6; }
-.tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 11px/1 var(--text); color: var(--fg3); transition: color .2s ease; }
+.tabbar button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 11px/1 var(--text); color: var(--fg3); transition: color .2s ease; }
 .tabbar button svg { width: 24px; height: 24px; }
 .tabbar { transition: opacity .3s ease; }
 .tabbar button.on { color: var(--fg); }
@@ -374,7 +366,7 @@ try { var s0 = JSON.parse(localStorage.getItem('yemeiyuan.v5') || '{}'); if (s0.
 // 启动器：首屏 HTML/CSS/海报帧先出来；three.js 程序和瓶子模型并行下载，进度画在海报下面那根细线上。
 // 大文件同时向 GitHub Pages 和两个 jsDelivr 节点发请求，谁先响应用谁，其余立刻中止（国内访问 github.io 不稳定时自动走更快的那条）。
 window.__boot = (function () {
-  var SIZES = {"app":768096,"glb":319928}, CDN = ["https://fastly.jsdelivr.net/gh/nightberry-olly/night-berry@14edd4d1f1bb/","https://gcore.jsdelivr.net/gh/nightberry-olly/night-berry@14edd4d1f1bb/"], got = { app: 0, glb: 0 }, total = SIZES.app + SIZES.glb, best = '';
+  var SIZES = {"app":766329,"glb":319928}, CDN = [], got = { app: 0, glb: 0 }, total = SIZES.app + SIZES.glb, best = '';
   function upd() { document.documentElement.style.setProperty('--load', Math.min(1, (got.app + got.glb) / total).toFixed(3)); }
   function read(r, k) {
     if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { got[k] = SIZES[k]; upd(); return b; });
@@ -405,8 +397,8 @@ window.__boot = (function () {
     });
   }
   var glb = race('olly_sleep.glb?v=006c5792', 'glb');
-  function plain() { var s = document.createElement('script'); s.type = 'module'; s.src = 'app.js?v=5aae000e'; document.head.appendChild(s); }
-  race('app.js?v=5aae000e', 'app').then(function (buf) {
+  function plain() { var s = document.createElement('script'); s.type = 'module'; s.src = 'app.js?v=00823bf0'; document.head.appendChild(s); }
+  race('app.js?v=00823bf0', 'app').then(function (buf) {
     var s = document.createElement('script'); s.type = 'module';
     s.src = URL.createObjectURL(new Blob([buf], { type: 'text/javascript' }));
     s.onerror = plain; document.head.appendChild(s);
@@ -552,17 +544,6 @@ window.__boot = (function () {
     </div>
   </section>
 
-  <section class="panel" id="pLeague" hidden>
-    <div class="wrap">
-      <p class="eyebrow" data-t="leagueEyebrow"></p>
-      <h2 class="h-sec" data-h="leagueTitle"></h2>
-      <div class="stat"><span class="big-num" id="lgScore"></span><span class="lead" style="margin:0" data-t="leagueWeek"></span></div>
-      <div class="list" id="lgList"></div>
-      <p class="eyebrow" style="margin-top:40px" data-t="leagueRank"></p>
-      <div class="list" id="lgRank" style="margin-top:8px"></div>
-    </div>
-  </section>
-
   <section class="panel" id="pRedeem" hidden>
     <div class="wrap">
       <p class="eyebrow" data-t="redeemEyebrow"></p>
@@ -577,7 +558,6 @@ window.__boot = (function () {
     <button data-tab="garden" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 14.5c0-3-2.4-5-5.5-5 0 3 2.4 5 5.5 5Z"/><path d="M6 21h12"/></svg><span data-t="tabGarden"></span></button>
     <button data-tab="jar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.8" width="11" height="4.2" rx="1.4"/><path d="M7.2 7h9.6c.9 0 1.7.8 1.7 1.7v10.6c0 1-.8 1.9-1.9 1.9H7.4c-1 0-1.9-.9-1.9-1.9V8.7C5.5 7.8 6.3 7 7.2 7Z"/><path d="M9.5 12.5l5 0M9.5 15.5h3"/></svg><span data-t="tabJar"></span></button>
     <button data-tab="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span data-t="tabProd"></span></button>
-    <button data-tab="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11l8-6 8 6v10"/><path d="M9.5 21v-5h5v5"/><path d="M4 21h16"/></svg><span data-t="tabLeague"></span></button>
     <button data-tab="redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12"/><path d="M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-3.8-5.5-1.6C6.5 8 12 8 12 8Zm0 0c1.5-3.5 5.5-3.8 5.5-1.6C17.5 8 12 8 12 8Z"/></svg><span data-t="tabRedeem"></span></button>
   </nav>
 </div>
